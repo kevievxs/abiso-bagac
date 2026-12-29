@@ -9,6 +9,8 @@ An independent, mobile-first weather and official-advisory tracker for Bagac, Ba
 - PAGASA notices from [PAGASA's public CAP feed](https://publicalert.pagasa.dost.gov.ph/feeds/), filtered to Bataan and Bagac using the CAP area names. GitHub Actions uses the verified GlobalSign intermediate in certs/globalsign-r46-ov-tls-ca-2025.pem so Node can validate the host's incomplete certificate chain.
 - Optional approved LGU notices from data/local-notices.json or an authorized partner JSON feed.
 
+Weather is sampled at one central Bagac coordinate, and marine conditions come from the nearest model grid cell. The barangay selector checks whether an available notice names that barangay; it does not provide separate weather, flood, road or safety measurements for each barangay. The list includes Bagac's 14 barangays, but the source coverage is not 14 independent local feeds. A barangay with no matching notice is not confirmed clear.
+
 The dashboard never treats missing or stale feed data as an all-clear. The area filter can miss notices described only by polygons or other place names. Check [PAGASA](https://www.pagasa.dost.gov.ph/) and [Bagac MDRRMO](https://www.facebook.com/bagac.mdrrmo) for official instructions. This is an independent project.
 
 Open-Meteo's free API is for eligible non-commercial use and has usage limits. See its [terms and pricing](https://open-meteo.com/en/pricing) and [marine documentation](https://open-meteo.com/en/docs/marine-weather-api). Weather data is credited to Open-Meteo with a CC BY 4.0 link. No API key is required for the free endpoint.
@@ -52,7 +54,7 @@ If Git asks for your name or email, complete Git's normal identity setup first. 
 
 ## Automated updates
 
-The update workflow runs at minutes 13 and 43 each hour. It fetches weather, marine data and PAGASA notices, writes data/snapshot.json and the local-file fallback data/snapshot.js, commits them, and deploys the static site to GitHub Pages. It also runs on main-branch changes and can be started manually. GitHub scheduled runs can be delayed or disabled; review the Actions history periodically.
+The update workflow is scheduled at minutes 13 and 43 each hour. It fetches weather, marine data and PAGASA notices, writes data/snapshot.json and the local-file fallback data/snapshot.js, commits them, and deploys the static site to GitHub Pages. It also runs on main-branch changes and can be started manually. GitHub can delay or disable scheduled runs; the schedule is not a guaranteed 30-minute service level. Review the Actions history periodically. The page marks PAGASA advisory status unknown when its last successful feed check is over 90 minutes old; weather and marine readings are treated as stale after 3 hours.
 
 The workflow's Data availability summary reports stale or unavailable sources. A failed source retains its previous data, and the site marks stale data as unavailable. A successful deployment alone does not confirm that every source is working. Check the PAGASA feed availability in the workflow summary.
 
