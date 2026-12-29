@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="Weather forecasts and official advisories for Bagac, Bataan.">
+  <title>Abiso Bagac — Weather &amp; LGU Advisories</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <div>
+        <h1>Abiso Bagac</h1>
+        <p class="subtitle" id="subtitle">Bagac, Bataan Weather &amp; LGU Advisories</p>
+        <p class="updated"><span id="updated-label">Last updated</span> <time id="updated-time">—</time></p>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme">Light</button>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="tl" aria-pressed="false">Tagalog</button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section aria-labelledby="advisory-heading">
+        <h2 id="advisory-heading">Active Advisories</h2>
+        <div id="alert-status" class="status status-unknown" role="status">Checking advisory data.</div>
+        <div id="alert-list"></div>
+      </section>
+      <section aria-labelledby="weather-heading">
+        <div class="section-heading">
+          <h2 id="weather-heading">Bagac Weather</h2>
+          <button type="button" class="text-button" id="refresh">Refresh</button>
+        </div>
+        <div id="weather-stats" class="stats" aria-live="polite"></div>
+        <p id="weather-note" class="note"></p>
+        <div class="sea-line">
+          <strong id="sea-heading">Coastal / Sea Condition</strong>
+          <span id="sea-status">Marine forecast unavailable</span>
+        </div>
+        <p class="note" id="sea-note"></p>
+      </section>
+      <section aria-labelledby="hourly-heading">
+        <h2 id="hourly-heading">Bagac Hourly Forecast</h2>
+        <p class="note" id="hourly-note">Rain chance by hour · PHT</p>
+        <div id="hourly" class="hourly"></div>
+      </section>
+      <section aria-labelledby="barangay-heading">
+        <h2 id="barangay-heading">Barangay Quick-Check</h2>
+        <label for="barangay" id="barangay-label">Select your barangay</label>
+        <select id="barangay"></select>
+        <div id="barangay-result" class="quick-result" aria-live="polite"></div>
+        <p class="note" id="coastal-note"></p>
+      </section>
+      <section id="local-section" hidden aria-labelledby="local-heading">
+        <h2 id="local-heading">Local Notices</h2>
+        <div id="local-list"></div>
+      </section>
+      <section aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Official Sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA</a><span id="pagasa-desc">Weather bulletins and warnings</span></li>
+          <li><a href="https://www.facebook.com/bagac.mdrrmo" target="_blank" rel="noopener noreferrer">Bagac MDRRMO</a><span id="mdrrmo-desc">Municipal disaster advisories</span></li>
+          <li><a href="https://bataan.gov.ph/departments/provincial-disaster-risk-reduction-and-management-office/" target="_blank" rel="noopener noreferrer">Bataan PDRRMO</a><span id="pdrrmo-desc">Provincial disaster office</span></li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-links">
+        <a id="repo-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA</a>
+        <a href="https://www.facebook.com/bagac.mdrrmo" target="_blank" rel="noopener noreferrer">Bagac MDRRMO</a>
+        <button type="button" class="text-button" id="report">Report an Issue</button>
+      </div>
+      <p id="credit">Built in Bagac • Open Source</p>
+      <p id="independent">Independent community project. Follow official instructions during emergencies.</p>
+    </footer>
+  </div>
+  <dialog id="report-dialog">
+    <form id="report-form">
+      <h2 id="report-heading">Report an Issue</h2>
+      <p id="report-help">Describe the page or source that needs correction. Do not include personal information.</p>
+      <label for="report-text" id="report-label">Issue details</label>
+      <textarea id="report-text" required rows="5" maxlength="1500"></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="close-report">Cancel</button>
+        <button type="submit" id="submit-report">Copy report</button>
+      </div>
+      <p id="report-result" role="status"></p>
+    </form>
+  </dialog>
+  <script src="data/site-config.js"></script>
+  <script src="data/snapshot.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
