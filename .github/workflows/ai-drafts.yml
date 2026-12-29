@@ -1,0 +1,36 @@
+name: Prepare advisory drafts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/submissions.json'
+      - 'data/submission-images/**'
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Extract contributor-supplied notices
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node scripts/prepare-review.mjs
+      - name: Save drafts for review
+        run: |
+          if [ -f review/drafts.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add review/drafts.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Prepare advisory review drafts"
+              git push origin HEAD:main
+            fi
+          fi
