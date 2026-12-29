@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -7,14 +8,14 @@
   let snapshot = globalThis.ABISO_SNAPSHOT || {};
   let weather = null;
   let marine = null;
-  let busy = false;
+  let busy = false; let syncState = "syncing";
   let lang = "en";
   let theme = "dark";
   try { lang = localStorage.getItem("abiso-language") === "tl" ? "tl" : "en"; } catch {}
   try { theme = localStorage.getItem("abiso-theme") === "light" ? "light" : "dark"; } catch {}
   const copy = {
     en: {
-      subtitle:"Bagac, Bataan Weather & LGU Advisories", updated:"Last updated", unavailable:"Not available",
+      subtitle:"Bagac, Bataan Weather & LGU Advisories", updated:"Last synced:", unavailable:"Not available", live:"LIVE", syncing:"SYNCING", stale:"CHECK",
       active:"Active Advisories", weather:"Bagac Weather", refresh:"Refresh", refreshing:"Updating…",
       hourly:"Bagac Hourly Forecast", hourlyNote:"Rain chance and temperature · Philippine time",
       quick:"Barangay Quick-Check", select:"Select your barangay", sources:"Official Sources",
@@ -37,7 +38,7 @@
       repository:"GitHub", repoUnset:"GitHub (repository not set)", day:"Day", pht:"PHT"
     },
     tl: {
-      subtitle:"Panahon at mga Abiso ng LGU sa Bagac, Bataan", updated:"Huling update", unavailable:"Walang datos",
+      subtitle:"Panahon at mga Abiso ng LGU sa Bagac, Bataan", updated:"Huling na-sync:", unavailable:"Walang datos", live:"LIVE", syncing:"KUMUKUHA", stale:"SURIIN",
       active:"Mga Aktibong Abiso", weather:"Panahon sa Bagac", refresh:"I-refresh", refreshing:"Nag-a-update…",
       hourly:"Orasang Taya sa Bagac", hourlyNote:"Tsansa ng ulan at temperatura · Oras sa Pilipinas",
       quick:"Barangay Quick-Check", select:"Piliin ang barangay", sources:"Mga Opisyal na Sanggunian",
@@ -75,7 +76,7 @@
       timeZone:"Asia/Manila", year:"numeric", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"
     }).format(d)+" PHT" : t("unavailable");
   }
-  function phHour(date) {
+  const phtDateFormatter=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",month:"short",day:"numeric",year:"numeric"}); const phtTimeFormatter=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}); function updateClock(){const now=new Date();$("live-clock").textContent=phtDateFormatter.format(now)+" • "+phtTimeFormatter.format(now)+" PHT";} function phHour(date) {
     const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(date);
     const p = Object.fromEntries(parts.map(x=>[x.type,x.value]));
     return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":00";
@@ -160,7 +161,7 @@
     document.documentElement.lang=lang==="tl"?"fil":"en";
     document.documentElement.dataset.theme=theme;
     $("theme-toggle").textContent=t(theme==="dark"?"light":"dark");
-    $("theme-toggle").setAttribute("aria-label",t(theme==="dark"?"switchLight":"switchDark"));
+    $("theme-toggle").setAttribute("aria-label",t(theme==="dark"?"switchLight":"switchDark"));$("sync-status").className="sync-status is-"+syncState;$("sync-state").textContent=t(syncState);
     $("sea-heading").textContent=t("sea");
     const labels={"subtitle":"subtitle","updated-label":"updated","advisory-heading":"active","weather-heading":"weather",
       "hourly-heading":"hourly","hourly-note":"hourlyNote","barangay-heading":"quick","barangay-label":"select",
@@ -182,37 +183,37 @@
   }
   async function refresh(force=false,manual=false) {
     if(busy) return;
-    busy=true;if(manual)$("refresh").textContent=t("refreshing");
+    busy=true;if(manual)$("refresh").textContent=t("refreshing");let snapshotOk=false;
     try {
       const r=await fetch(location.hostname.endsWith(".pages.dev")?"https://raw.githubusercontent.com/kevievxs/abiso-bagac/main/data/snapshot.json":"data/snapshot.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
-      if(r.ok) {const parsed=await r.json();if(parsed.version===1) snapshot=parsed;}
+      if(r.ok) {const parsed=await r.json();if(parsed.version===1) {snapshot=parsed;snapshotOk=true;}}
     } catch {}
-    if(validWeather(snapshot.weather) && recent(snapshot.weather.fetchedAt)) weather=snapshot.weather;
-    if(recent(snapshot.marine?.fetchedAt)) marine=snapshot.marine;
+    let weatherOk=validWeather(weather)&&recent(weather?.fetchedAt);let marineOk=recent(marine?.fetchedAt)&&Number.isFinite(marine?.current?.wave_height);if(validWeather(snapshot.weather)&&recent(snapshot.weather.fetchedAt)) {weather=snapshot.weather;weatherOk=true;}
+    if(recent(snapshot.marine?.fetchedAt)) {marine=snapshot.marine;marineOk=Number.isFinite(marine?.current?.wave_height);}
     const jobs=[];
-    if(force===true || !recent(weather?.fetchedAt)) {
+    if(force===true || !recent(weather?.fetchedAt)) {weatherOk=false;
       jobs.push((async()=>{
         try {
           const r=await fetch(weatherUrl,{cache:"no-store",signal:AbortSignal.timeout(12000)});
           if(!r.ok) return;
           const data=await r.json();
           const candidate={...data,fetchedAt:new Date().toISOString()};
-          if(validWeather(candidate)) weather=candidate;
+          if(validWeather(candidate)) {weather=candidate;weatherOk=true;}
         } catch {}
       })());
     }
-    if(force===true || !recent(marine?.fetchedAt)) {
+    if(force===true || !recent(marine?.fetchedAt)) {marineOk=false;
       jobs.push((async()=>{
         try {
           const r=await fetch(marineUrl,{cache:"no-store",signal:AbortSignal.timeout(12000)});
           if(!r.ok) return;
           const data=await r.json();
           if(Number.isFinite(data.current?.wave_height) && Number.isFinite(data.latitude) && Number.isFinite(data.longitude))
-            marine={fetchedAt:new Date().toISOString(),current:data.current,latitude:data.latitude,longitude:data.longitude};
+            marine={fetchedAt:new Date().toISOString(),current:data.current,latitude:data.latitude,longitude:data.longitude};marineOk=true;
         } catch {}
       })());
     }
-    await Promise.all(jobs);busy=false;render();
+    await Promise.all(jobs);const feedOk=snapshot.feed?.state==="ok"&&recent(snapshot.feed.checkedAt);syncState=snapshotOk&&weatherOk&&marineOk&&feedOk?"live":"stale";busy=false;render();
   }
   $("barangay").innerHTML=barangays.map(n=>'<option value="'+esc(n)+'">'+esc(n==="Bagumbayan"?"Bagumbayan (Poblacion)":n)+'</option>').join("");
   $("barangay").addEventListener("change",renderQuick);
@@ -243,5 +244,5 @@
   if(validWeather(snapshot.weather)) weather=snapshot.weather;
   if(snapshot.marine) marine=snapshot.marine;
   render();
-  refresh(true,false);setInterval(()=>refresh(true,false),3*60*1000);if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh(true,false);});
+  updateClock();setInterval(updateClock,1000);refresh(true,false);setInterval(()=>{if(document.visibilityState==="visible")refresh(true,false);},60*1000);if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh(true,false);});if(typeof window.addEventListener==="function")window.addEventListener("online",()=>refresh(true,false));
 })();
