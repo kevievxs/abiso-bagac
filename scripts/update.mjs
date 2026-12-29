@@ -1,5 +1,6 @@
+import {PANAHON_URL,parsePanahon} from "./panahon.mjs";
 import {readFile,writeFile,mkdir} from "node:fs/promises";
-import {FEED_URL,WEATHER_URL,MARINE_URL,feedLinks,parseCap,validateWeather,approvedNotices,dedupeAlerts,canceledIds} from "./lib.mjs";
+import {WEATHER_URL,MARINE_URL,feedLinks,parseCap,validateWeather,approvedNotices,dedupeAlerts,canceledIds} from "./lib.mjs";
 
 const root=new URL("../",import.meta.url);
 const snapshotPath=new URL("data/snapshot.js",root);
@@ -28,10 +29,13 @@ try {
 } catch (e) {next.marineState="unavailable";console.warn("Marine update unavailable:",e.message);}
 
 try {
-  const feedUrl=process.env.PAGASA_FEED_URL || FEED_URL;
+  const feedUrl=process.env.PAGASA_FEED_URL || PANAHON_URL;
+  let alerts=[], canceled=[];
+  if(!process.env.PAGASA_FEED_URL) {
+    alerts=parsePanahon(await get(feedUrl,true));
+  } else {
   const xml=await get(feedUrl);
   const direct=parseCap(xml,feedUrl);
-  let alerts=[], canceled=[];
   if(direct) alerts=[direct];
   else {
     const urls=feedLinks(xml,feedUrl);
@@ -46,6 +50,7 @@ try {
       alerts.push(...batch.map(b=>b.alert).filter(Boolean));
       canceled.push(...batch.flatMap(b=>b.canceled));
     }
+  }
   }
   next.alerts=dedupeAlerts(alerts,canceled);
   next.feed={state:"ok",checkedAt:now};
