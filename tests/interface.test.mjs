@@ -36,3 +36,19 @@ test("does not show an all-clear for an unavailable feed",()=>{
   const ui=mount({feed:{state:"unavailable"},alerts:[]});
   assert.equal(ui.element("alert-status").className,"status status-unknown");
 });
+test("marks an old PAGASA check unknown and shows its last check time",()=>{
+  const checkedAt=new Date(Date.now()-2*60*60*1000).toISOString();
+  const ui=mount({feed:{state:"ok",checkedAt},alerts:[]});
+  assert.equal(ui.element("alert-status").className,"status status-unknown");
+  assert.match(ui.element("alert-status").innerHTML,/Last feed attempt/);
+});
+test("explains that an empty barangay match is not a local all-clear",()=>{
+  const ui=mount({feed:{state:"ok",checkedAt:new Date().toISOString()},alerts:[]});
+  assert.match(ui.element("barangay-result").innerHTML,/does not confirm that local conditions are clear/);
+});
+test("offers all fourteen Bagac barangays in the selector",()=>{
+  const ui=mount();
+  assert.equal((ui.element("barangay").innerHTML.match(/<option /g)||[]).length,14);
+  for(const name of ["Bagumbayan","Banawang","Binuangan","Binukawan","Ibaba","Ibis","Pag-asa","Parang","Paysawan","Quinawan","San Antonio","Saysain","Tabing-Ilog","Atilano L. Ricardo"])
+    assert.ok(ui.element("barangay").innerHTML.includes(name));
+});
