@@ -61,7 +61,7 @@ try {
   }
 } catch (e) {
   next.feed={state:"unavailable",checkedAt:now,lastSuccessAt:old.feed?.state==="ok"?old.feed.checkedAt:old.feed?.lastSuccessAt||null};
-  console.warn("PAGASA feed unavailable:",e.message);
+  console.warn("PAGASA feed unavailable:",e.message,e.cause?.code??"",e.cause?.message??"");
 }
 try {
   const local=JSON.parse(await readFile(new URL("data/local-notices.json",root),"utf8"));
