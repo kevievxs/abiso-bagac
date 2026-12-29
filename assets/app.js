@@ -20,14 +20,14 @@
       hourly:"Bagac Hourly Forecast", hourlyNote:"Rain chance and temperature · Philippine time",
       quick:"Barangay Quick-Check", select:"Select your barangay", sources:"Official Sources",
       local:"Local Notices", temp:"Temperature", feels:"Feels like", rain:"Rain chance", wind:"Wind",
-      unknown:"Advisory status unavailable", unknownNote:"The PAGASA feed has not been checked recently. Check the original bulletins.",
-      clear:"No matching notices in the latest PAGASA feed", clearNote:"This feed may not cover every local warning. Check PAGASA and the LGU for updates.",
-      alert:"PAGASA notices mentioning Bataan", feedTime:"Feed checked",
+      unknown:"Advisory status unavailable", unknownNote:"PAGASA feed data is unavailable or older than 90 minutes. Check PAGASA and the LGU directly.",
+      clear:"No matching notices in the latest PAGASA feed", clearNote:"A missing match is not an all-clear. This feed may miss local warnings; check PAGASA and the LGU.",
+      alert:"PAGASA notices mentioning Bataan", feedTime:"Feed checked", lastSuccess:"Last successful check", lastAttempt:"Last feed attempt",
       sea:"Coastal / Sea Condition", seaMissing:"Marine forecast unavailable", wave:"Significant wave height",
       seaNote:"Model estimate for the nearest sea grid cell. Check PAGASA and Coast Guard before going to sea.",
       light:"Light", dark:"Dark", switchLight:"Switch to light theme", switchDark:"Switch to dark theme",
       forecastMissing:"Forecast unavailable. Try Refresh or check PAGASA.", model:"Model forecast for central Bagac",
-      hourlyMissing:"No recent hourly forecast available.", quickNone:"No notice explicitly naming this barangay in the available data.",
+      hourlyMissing:"No recent hourly forecast available.", quickNone:"No current notice source names this barangay. This check does not confirm that local conditions are clear.",
       quickMatch:"Notices naming this barangay", coastal:"For fishing and boat trips, check PAGASA gale warnings and Philippine Coast Guard advisories.",
       gale:"Gale warnings", coastGuard:"Coast Guard", pagasa:"Weather bulletins and warnings", mdrrmo:"Municipal disaster advisories",
       pdrrmo:"Provincial disaster office", report:"Report an Issue", credit:"Built in Bagac • Open Source",
@@ -43,14 +43,14 @@
       hourly:"Orasang Taya sa Bagac", hourlyNote:"Tsansa ng ulan at temperatura · Oras sa Pilipinas",
       quick:"Barangay Quick-Check", select:"Piliin ang barangay", sources:"Mga Opisyal na Sanggunian",
       local:"Mga Lokal na Abiso", temp:"Temperatura", feels:"Pakiramdam", rain:"Tsansa ng ulan", wind:"Hangin",
-      unknown:"Hindi makumpirma ang mga abiso", unknownNote:"Hindi bagong nasuri ang feed ng PAGASA. Tingnan ang orihinal na mga bulletin.",
-      clear:"Walang tugmang abiso sa pinakabagong PAGASA feed", clearNote:"Maaaring may lokal na babalang wala sa feed. Tingnan ang PAGASA at LGU.",
-      alert:"Mga abiso ng PAGASA na bumabanggit sa Bataan", feedTime:"Sinuri ang feed",
+      unknown:"Hindi makumpirma ang mga abiso", unknownNote:"Walang datos ang feed ng PAGASA o lampas 90 minuto na ito. Direktang tingnan ang PAGASA at LGU.",
+      clear:"Walang tugmang abiso sa pinakabagong PAGASA feed", clearNote:"Hindi ibig sabihin nito na walang panganib. Maaaring may lokal na babalang wala sa feed; tingnan ang PAGASA at LGU.",
+      alert:"Mga abiso ng PAGASA na bumabanggit sa Bataan", feedTime:"Sinuri ang feed", lastSuccess:"Huling matagumpay na pagsusuri", lastAttempt:"Huling pagsubok sa feed",
       sea:"Kalagayan ng Dagat", seaMissing:"Walang makuhang taya sa dagat", wave:"Taas ng alon",
       seaNote:"Modelong taya sa pinakamalapit na grid sa dagat. Tingnan ang PAGASA at Coast Guard bago pumalaot.",
       light:"Maliwanag", dark:"Madilim", switchLight:"Gamitin ang maliwanag na tema", switchDark:"Gamitin ang madilim na tema",
       forecastMissing:"Walang makuhang taya. Subukang i-refresh o tingnan ang PAGASA.", model:"Modelong taya para sa sentro ng Bagac",
-      hourlyMissing:"Walang bagong orasang taya.", quickNone:"Walang abisong tahasang bumabanggit sa barangay na ito sa makuhang datos.",
+      hourlyMissing:"Walang bagong orasang taya.", quickNone:"Walang kasalukuyang abiso sa datos na bumabanggit sa barangay na ito. Hindi nito pinatutunayang ligtas o walang panganib dito.",
       quickMatch:"Mga abisong bumabanggit sa barangay", coastal:"Para sa pangingisda at pagbangka, tingnan ang gale warnings ng PAGASA at mga abiso ng Philippine Coast Guard.",
       gale:"Gale warnings", coastGuard:"Coast Guard", pagasa:"Mga bulletin at babala sa panahon",
       mdrrmo:"Mga abiso ng munisipyo sa sakuna", pdrrmo:"Tanggapan ng lalawigan para sa sakuna",
@@ -81,7 +81,7 @@
     const p = Object.fromEntries(parts.map(x=>[x.type,x.value]));
     return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":00";
   }
-  function recent(time) { const n=Date.parse(time); return Number.isFinite(n) && Date.now()-n >= -300000 && Date.now()-n < 10800000; }
+  function recent(time, maxAge=10800000) { const n=Date.parse(time); return Number.isFinite(n) && Date.now()-n >= -300000 && Date.now()-n < maxAge; }
   function validWeather(w) { return w && Number.isFinite(w.current?.temperature_2m) && Array.isArray(w.hourly?.time); }
   function getWeather() {
     return validWeather(weather) && recent(weather.fetchedAt) ? weather : null;
@@ -100,14 +100,14 @@
   }
   function renderAlerts() {
     const list = alerts(), status = $("alert-status");
-    const fresh = snapshot.feed?.state==="ok" && recent(snapshot.feed.checkedAt);
+    const fresh = snapshot.feed?.state==="ok" && recent(snapshot.feed.checkedAt,90*60*1000);
     let title, note, cls;
-    if (!fresh) {title=t("unknown");note=t("unknownNote");cls="status-unknown";}
+    if (!fresh) {title=t("unknown");note=t("unknownNote")+(snapshot.feed?.checkedAt?" "+t("lastAttempt")+": "+formatDate(snapshot.feed.checkedAt)+".":"")+(snapshot.feed?.lastSuccessAt?" "+t("lastSuccess")+": "+formatDate(snapshot.feed.lastSuccessAt)+".":"");cls="status-unknown";}
     else if (list.length) {
       title=t("alert");note=t("feedTime")+" "+formatDate(snapshot.feed.checkedAt);
       cls=list.some(a=>["Severe","Extreme"].includes(a.severity) || /typhoon warning|tropical cyclone wind signal/i.test(a.title))?"status-severe":"status-alert";
     }
-    else {title=t("clear");note=t("clearNote");cls="status-ok";}
+    else {title=t("clear");note=t("feedTime")+" "+formatDate(snapshot.feed.checkedAt)+". "+t("clearNote");cls="status-ok";}
     status.className="status "+cls;
     status.innerHTML='<div>'+esc(title)+'<p class="note status-note">'+esc(note)+'</p></div>';
     $("alert-list").innerHTML=list.map(alertCard).join("");
@@ -213,7 +213,7 @@
         } catch {}
       })());
     }
-    await Promise.all(jobs);const feedOk=snapshot.feed?.state==="ok"&&recent(snapshot.feed.checkedAt);syncState=snapshotOk&&weatherOk&&marineOk&&feedOk?"live":"stale";busy=false;render();
+    await Promise.all(jobs);const feedOk=snapshot.feed?.state==="ok"&&recent(snapshot.feed.checkedAt,90*60*1000);syncState=snapshotOk&&weatherOk&&marineOk&&feedOk?"live":"stale";busy=false;render();
   }
   $("barangay").innerHTML=barangays.map(n=>'<option value="'+esc(n)+'">'+esc(n==="Bagumbayan"?"Bagumbayan (Poblacion)":n)+'</option>').join("");
   $("barangay").addEventListener("change",renderQuick);
