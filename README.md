@@ -4,49 +4,45 @@ An independent, mobile-first weather and official-advisory tracker for Bagac, Ba
 
 **Live site:** [abisobagac.pages.dev](https://abisobagac.pages.dev/) · **[Project record](project.html)** · **[Public repository](https://github.com/kevievxs/abiso-bagac)**
 
-Abiso Bagac is a community project, not an official emergency service. Follow PAGASA and LGU instructions during emergencies.
+Abiso Bagac is a community effort, not an official emergency service. Follow PAGASA and LGU instructions in an emergency.
 
 ## Data and coverage
 
-- **Weather:** Open-Meteo forecast at 14.6025° N, 120.3886° E. Temperature, apparent temperature, wind and rain chance are model estimates for central Bagac.
-- **Sea:** Open-Meteo marine forecast from the nearest sea grid cell. Wave height is a model estimate and is not a sailing clearance.
-- **Advisories:** PAGASA's public CAP feed, filtered using Bataan and Bagac place names. Optional approved LGU notices can be added from data/local-notices.json or an authorized partner JSON feed.
-- **Barangays:** The quick-check searches available notices for the selected barangay name. It does not provide 14 independent weather, flood, road or safety feeds. No matching notice is not an all-clear.
+- **Weather:** Open-Meteo forecast for central Bagac at 14.6025° N, 120.3886° E. Temperature, apparent temperature, wind and chance of rain are model estimates.
+- **Sea:** Open-Meteo marine forecast from the nearest sea grid cell. Wave height is a model estimate, not a sailing clearance.
+- **Advisories:** PAGASA's public CAP feed, filtered for Bataan and Bagac. Optional LGU notices can be added in `data/local-notices.json` or through an authorized partner JSON feed.
+- **Barangays:** The quick-check searches available advisory notices for the selected barangay name. It does not have 14 separate weather, flood, road or safety feeds. No matching notice does not mean the barangay is clear.
 
-The area filter can miss notices that use only polygons or other place names. Missing or stale data is shown as unknown. Check [PAGASA](https://www.pagasa.dost.gov.ph/), [Bagac MDRRMO](https://www.facebook.com/bagac.mdrrmo) and [Bataan PDRRMO](https://bataan.gov.ph/departments/provincial-disaster-risk-reduction-and-management-office/) for official instructions.
+The name-based check may miss notices that use only map polygons or different place names. Missing or outdated source data is marked **unknown**. Check [PAGASA](https://www.pagasa.dost.gov.ph/), [Bagac MDRRMO](https://www.facebook.com/bagac.mdrrmo) and [Bataan PDRRMO](https://bataan.gov.ph/departments/provincial-disaster-risk-reduction-and-management-office/) for official instructions.
 
-Open-Meteo's free API is available for eligible non-commercial use under its limits. See [pricing and terms](https://open-meteo.com/en/pricing) and the [marine API documentation](https://open-meteo.com/en/docs/marine-weather-api). Weather data is credited to Open-Meteo with a CC BY 4.0 link. No API key is required for the current free endpoints.
+Open-Meteo offers a free API for eligible non-commercial use within its limits. Review its [pricing and terms](https://open-meteo.com/en/pricing) and [marine API documentation](https://open-meteo.com/en/docs/marine-weather-api). Weather data is credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The current free endpoints do not require an API key.
 
-## Public site and project record
+## Public website and project record
 
-The public site is served at [abisobagac.pages.dev](https://abisobagac.pages.dev/). The [project record](project.html) summarizes the public development history and links to representative commits. Dates follow the repository history.
+The public website is available at [abisobagac.pages.dev](https://abisobagac.pages.dev/). The [project record](project.html) describes the public development history and links to selected commits. Dates follow the repository version history.
 
-The GitHub Actions workflow refreshes the public snapshot about every 30 minutes, runs the data checks and tests, and publishes a GitHub Pages build. While the page is open, the browser checks for newer snapshots and refreshes the display without a full page reload. GitHub may delay scheduled runs, so this is not a guaranteed service level. A successful deployment does not prove that every data source is available.
+GitHub Actions checks the data, runs the project checks and refreshes the published snapshot about every 30 minutes. The website checks for newer snapshots in the background and updates without a full-page reload. GitHub may delay scheduled runs, so updates do not have guaranteed response times. A successful workflow does not mean every source was reachable.
 
-PAGASA data is marked unknown when its last successful check is more than 90 minutes old. Weather and marine data are treated as stale after 3 hours. The workflow summary reports each source's availability and age.
+PAGASA data is marked **unknown** when its last successful check is more than 90 minutes old. Weather and marine data are marked **stale** after three hours. Workflow summaries include each source's state and last successful check.
 
 ## Contributing
 
-Use **Report an Issue** on the site or [open a repository issue](https://github.com/kevievxs/abiso-bagac/issues) for corrections and source links. Do not post personal information or rely on this project for emergency instructions. Changes to official notices should include a public source link and the notice's issue time.
+Use **Report an Issue** on the site or [open a GitHub issue](https://github.com/kevievxs/abiso-bagac/issues) to suggest a correction or share a public source. Do not include personal information. This project is not an emergency service. Any proposed change to an official notice should include its public source and issue time.
 
 ## Optional integrations
 
-Telegram and Facebook Page notifications are disabled until their secrets are configured. The notification script supports TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID, or FB_PAGE_ID, FB_PAGE_ACCESS_TOKEN and META_GRAPH_VERSION. Messenger bulk messaging is not included.
+Telegram and Facebook Page notifications stay disabled until their secrets are configured. The notification script supports `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, or `FB_PAGE_ID`, `FB_PAGE_ACCESS_TOKEN` and `META_GRAPH_VERSION`. Bulk Messenger messaging is not included.
 
-The optional AI-drafts workflow can extract contributor-supplied public text or images from data/submissions.json. Set GEMINI_API_KEY and GEMINI_MODEL to enable it. It creates drafts for human review; AI output never becomes an official alert automatically. AI usage may incur charges.
+The optional AI-drafts workflow can process contributor-provided public text or images listed in `data/submissions.json`. Configure `GEMINI_API_KEY` and `GEMINI_MODEL` to enable it. AI output is a draft for human review and never becomes an official alert automatically. AI usage may incur a charge.
 
 ## Local development
 
 Node.js 22 or newer is required. No package installation is needed.
 
-~~~sh
+```sh
 node scripts/serve.mjs
-node --test tests/*.test.mjs
-node scripts/update.mjs
-node scripts/check-data.mjs
-node scripts/build.mjs
-~~~
+```
 
-Open http://localhost:4173 for the local site. The build output is _site/. The build sets the repository link from GITHUB_REPOSITORY; on another host, set repositoryUrl in data/site-config.js.
+Open [http://localhost:4173](http://localhost:4173) to view the local site. The build output is `_site/`. The build reads the repository link from `GITHUB_REPOSITORY`; on another host, set `repositoryUrl` in `data/site-config.js`.
 
 The software is MIT licensed. External data keeps its own terms and attribution. Do not commit API tokens, personal data or private reports.
