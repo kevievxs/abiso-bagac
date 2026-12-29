@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T14:16:12.982Z",
+  "updatedAt": "2026-12-29T14:17:15.990Z",
   "weather": {
-    "fetchedAt": "2026-12-29T14:16:12.982Z",
+    "fetchedAt": "2026-12-29T14:17:15.990Z",
     "current": {
       "time": "2026-12-29T22:15",
       "interval": 900,
@@ -333,7 +333,7 @@
     }
   },
   "marine": {
-    "fetchedAt": "2026-12-29T14:16:12.982Z",
+    "fetchedAt": "2026-12-29T14:17:15.990Z",
     "current": {
       "time": "2026-12-29T22:15",
       "interval": 900,
@@ -346,7 +346,7 @@
   "alerts": [],
   "feed": {
     "state": "ok",
-    "checkedAt": "2026-12-29T14:16:12.982Z"
+    "checkedAt": "2026-12-29T14:17:15.990Z"
   },
   "localNotices": [],
   "newAlertIds": [],
