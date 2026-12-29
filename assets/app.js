@@ -64,7 +64,7 @@
   const t = key => copy[lang][key] || key;
   const barangays = ["Bagumbayan","Banawang","Binuangan","Binukawan","Ibaba","Ibis","Pag-asa","Parang","Paysawan","Quinawan","San Antonio","Saysain","Tabing-Ilog","Atilano L. Ricardo"];
   const repo = (() => {
-    const url = safeLink(globalThis.ABISO_CONFIG?.repositoryUrl);
+    const url = safeLink(globalThis.ABISO_CONFIG?.repositoryUrl) || "https://github.com/kevievxs/abiso-bagac";
     return /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(url) ? url.replace(/\/$/,"") : "";
   })();
   const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=14.6025&longitude=120.3886&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FManila&forecast_days=3";
