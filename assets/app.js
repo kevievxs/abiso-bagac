@@ -209,7 +209,7 @@
           if(!r.ok) return;
           const data=await r.json();
           if(Number.isFinite(data.current?.wave_height) && Number.isFinite(data.latitude) && Number.isFinite(data.longitude))
-            marine={fetchedAt:new Date().toISOString(),current:data.current,latitude:data.latitude,longitude:data.longitude};marineOk=true;
+            marine={fetchedAt:new Date().toISOString(),current:data.current,latitude:data.latitude,longitude:data.longitude};marineOk=Number.isFinite(data.current?.wave_height)&&Number.isFinite(data.latitude)&&Number.isFinite(data.longitude);
         } catch {}
       })());
     }
