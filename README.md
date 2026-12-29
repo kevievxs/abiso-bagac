@@ -2,7 +2,7 @@
 
 An independent, mobile-first weather and official-advisory tracker for Bagac, Bataan.
 
-**Live site:** [abisobagac.pages.dev](https://abisobagac.pages.dev/) · **[Project record](project.html)** · **[Public repository](https://github.com/kevievxs/abiso-bagac)**
+**Live site:** [abisobagac.pages.dev](https://abisobagac.pages.dev/) · **[Project record](project.html)** · **[Public repository](https://github.com/lakbaysignal27/abiso-bagac)**
 
 Abiso Bagac is a community effort, not an official emergency service. Follow PAGASA and LGU instructions in an emergency.
 
@@ -27,7 +27,7 @@ PAGASA data is marked **unknown** when its last successful check is more than 90
 
 ## Contributing
 
-Use **Report an Issue** on the site or [open a GitHub issue](https://github.com/kevievxs/abiso-bagac/issues) to suggest a correction or share a public source. Do not include personal information. This project is not an emergency service. Any proposed change to an official notice should include its public source and issue time.
+Use **Report an Issue** on the site or [open a GitHub issue](https://github.com/lakbaysignal27/abiso-bagac/issues) to suggest a correction or share a public source. Do not include personal information. This project is not an emergency service. Any proposed change to an official notice should include its public source and issue time.
 
 ## Optional integrations
 
