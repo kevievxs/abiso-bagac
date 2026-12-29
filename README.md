@@ -6,7 +6,7 @@ An independent, mobile-first weather and official-advisory tracker for Bagac, Ba
 
 - Open-Meteo weather forecast at 14.6025° N, 120.3886° E. Temperature, apparent temperature, wind and hourly rain probability are model estimates.
 - Open-Meteo marine forecast at the nearest sea grid cell. Significant wave height is a model estimate and is not a sailing clearance.
-- PAGASA CAP notices explicitly naming Bataan or Bagac. The default URL is the one listed in the [WMO authority register](https://alertingauthority.wmo.int/authorities.php?recId=127). The reader expects RSS/Atom links to CAP XML or a direct CAP document.
+- PAGASA notices from the [PANaHON alert list](https://panahon.gov.ph/api/v1/cap-alerts), filtered to Bataan and Bagac using the published location records. The optional CAP override accepts RSS/Atom links to CAP XML or a direct CAP document.
 - Optional approved LGU notices from data/local-notices.json or an authorized partner JSON feed.
 
 The dashboard never treats missing or stale feed data as an all-clear. The area filter can miss notices described only by polygons or other place names. Check [PAGASA](https://www.pagasa.dost.gov.ph/) and [Bagac MDRRMO](https://www.facebook.com/bagac.mdrrmo) for official instructions. This is an independent project.
@@ -54,11 +54,11 @@ If Git asks for your name or email, complete Git's normal identity setup first. 
 
 The update workflow runs at minutes 13 and 43 each hour. It fetches weather, marine data and PAGASA notices, writes data/snapshot.json and the local-file fallback data/snapshot.js, commits them, and deploys the static site to GitHub Pages. It also runs on main-branch changes and can be started manually. GitHub scheduled runs can be delayed or disabled; review the Actions history periodically.
 
-The workflow's Data availability summary reports stale or unavailable sources. A failed source retains its previous data, and the site marks stale data as unavailable. A successful deployment alone does not confirm that every source is working. The PAGASA feed format and availability must be checked on the first run.
+The workflow's Data availability summary reports stale or unavailable sources. A failed source retains its previous data, and the site marks stale data as unavailable. A successful deployment alone does not confirm that every source is working. Check the PAGASA feed availability in the workflow summary.
 
 Optional repository variables
 
-- PAGASA_FEED_URL can point to a compatible authorized CAP feed if the listed endpoint changes.
+- PAGASA_FEED_URL can point to a compatible authorized CAP XML or RSS/Atom feed instead of the default PANaHON JSON endpoint.
 - LOCAL_NOTICES_URL can point to an authorized public JSON array of approved local notices.
 
 Local notice entries require approved, title, sent and url. Use an ISO timestamp with a Philippine offset. Remove obsolete entries when needed.
