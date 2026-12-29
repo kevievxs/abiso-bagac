@@ -34,7 +34,7 @@ jobs:
       - name: Refresh public data
         env:
           NODE_USE_SYSTEM_CA: '1'
-          PAGASA_FEED_URL: ${{ vars.PAGASA_FEED_URL }}
+          PAGASA_FEED_URL: 'https://publicalert.pagasa.dost.gov.ph/feeds/'
           LOCAL_NOTICES_URL: ${{ vars.LOCAL_NOTICES_URL }}
         run: node scripts/update.mjs
       - name: Check data availability
