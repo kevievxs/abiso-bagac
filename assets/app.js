@@ -15,7 +15,7 @@
   const copy = {
     en: {
       subtitle:"Bagac, Bataan Weather & LGU Advisories", updated:"Last updated", unavailable:"Not available",
-      active:"Active Advisories", weather:"Bagac Weather", refresh:"Refresh", refreshing:"Refreshing…",
+      active:"Active Advisories", weather:"Bagac Weather", refresh:"Refresh", refreshing:"Updating…",
       hourly:"Bagac Hourly Forecast", hourlyNote:"Rain chance and temperature · Philippine time",
       quick:"Barangay Quick-Check", select:"Select your barangay", sources:"Official Sources",
       local:"Local Notices", temp:"Temperature", feels:"Feels like", rain:"Rain chance", wind:"Wind",
@@ -38,7 +38,7 @@
     },
     tl: {
       subtitle:"Panahon at mga Abiso ng LGU sa Bagac, Bataan", updated:"Huling update", unavailable:"Walang datos",
-      active:"Mga Aktibong Abiso", weather:"Panahon sa Bagac", refresh:"I-refresh", refreshing:"Kinukuha…",
+      active:"Mga Aktibong Abiso", weather:"Panahon sa Bagac", refresh:"I-refresh", refreshing:"Nag-a-update…",
       hourly:"Orasang Taya sa Bagac", hourlyNote:"Tsansa ng ulan at temperatura · Oras sa Pilipinas",
       quick:"Barangay Quick-Check", select:"Piliin ang barangay", sources:"Mga Opisyal na Sanggunian",
       local:"Mga Lokal na Abiso", temp:"Temperatura", feels:"Pakiramdam", rain:"Tsansa ng ulan", wind:"Hangin",
@@ -180,9 +180,9 @@
     $("repo-link").textContent=repo?t("repository"):t("repoUnset");
     $("repo-link").href=repo||"https://github.com/";
   }
-  async function refresh(force=false) {
+  async function refresh(force=false,manual=false) {
     if(busy) return;
-    busy=true;renderCopy();
+    busy=true;if(manual)$("refresh").textContent=t("refreshing");
     try {
       const r=await fetch(location.hostname.endsWith(".pages.dev")?"https://raw.githubusercontent.com/kevievxs/abiso-bagac/main/data/snapshot.json":"data/snapshot.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
       if(r.ok) {const parsed=await r.json();if(parsed.version===1) snapshot=parsed;}
@@ -193,7 +193,7 @@
     if(force===true || !recent(weather?.fetchedAt)) {
       jobs.push((async()=>{
         try {
-          const r=await fetch(weatherUrl,{signal:AbortSignal.timeout(12000)});
+          const r=await fetch(weatherUrl,{cache:"no-store",signal:AbortSignal.timeout(12000)});
           if(!r.ok) return;
           const data=await r.json();
           const candidate={...data,fetchedAt:new Date().toISOString()};
@@ -204,7 +204,7 @@
     if(force===true || !recent(marine?.fetchedAt)) {
       jobs.push((async()=>{
         try {
-          const r=await fetch(marineUrl,{signal:AbortSignal.timeout(12000)});
+          const r=await fetch(marineUrl,{cache:"no-store",signal:AbortSignal.timeout(12000)});
           if(!r.ok) return;
           const data=await r.json();
           if(Number.isFinite(data.current?.wave_height) && Number.isFinite(data.latitude) && Number.isFinite(data.longitude))
@@ -221,7 +221,7 @@
     try {localStorage.setItem("abiso-language",lang);} catch {}
     render();
   }));
-  $("refresh").addEventListener("click",()=>refresh(true));
+  $("refresh").addEventListener("click",()=>refresh(true,true));
   $("theme-toggle").addEventListener("click",()=>{
     theme=theme==="dark"?"light":"dark";
     try {localStorage.setItem("abiso-theme",theme);} catch {}
@@ -243,5 +243,5 @@
   if(validWeather(snapshot.weather)) weather=snapshot.weather;
   if(snapshot.marine) marine=snapshot.marine;
   render();
-  refresh();setInterval(()=>refresh(),30*60*1000);
+  refresh(true,false);setInterval(()=>refresh(true,false),3*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh(true,false);});
 })();
