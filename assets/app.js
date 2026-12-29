@@ -184,7 +184,7 @@
     if(busy) return;
     busy=true;renderCopy();
     try {
-      const r=await fetch("data/snapshot.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+      const r=await fetch(location.hostname.endsWith(".pages.dev")?"https://raw.githubusercontent.com/kevievxs/abiso-bagac/main/data/snapshot.json":"data/snapshot.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});
       if(r.ok) {const parsed=await r.json();if(parsed.version===1) snapshot=parsed;}
     } catch {}
     if(validWeather(snapshot.weather) && recent(snapshot.weather.fetchedAt)) weather=snapshot.weather;
