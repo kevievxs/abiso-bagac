@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "weather": null,
+  "marine": null,
+  "alerts": [],
+  "feed": { "state": "not_checked", "checkedAt": null },
+  "localNotices": [],
+  "newAlertIds": []
+}
