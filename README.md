@@ -6,7 +6,7 @@ An independent, mobile-first weather and official-advisory tracker for Bagac, Ba
 
 - Open-Meteo weather forecast at 14.6025° N, 120.3886° E. Temperature, apparent temperature, wind and hourly rain probability are model estimates.
 - Open-Meteo marine forecast at the nearest sea grid cell. Significant wave height is a model estimate and is not a sailing clearance.
-- PAGASA notices from the [PANaHON alert list](https://panahon.gov.ph/api/v1/cap-alerts), filtered to Bataan and Bagac using the published location records. The optional CAP override accepts RSS/Atom links to CAP XML or a direct CAP document.
+- PAGASA notices from [PAGASA's public CAP feed](https://publicalert.pagasa.dost.gov.ph/feeds/), filtered to Bataan and Bagac using the CAP area names. GitHub Actions uses the verified GlobalSign intermediate in certs/globalsign-r46-ov-tls-ca-2025.pem so Node can validate the host's incomplete certificate chain.
 - Optional approved LGU notices from data/local-notices.json or an authorized partner JSON feed.
 
 The dashboard never treats missing or stale feed data as an all-clear. The area filter can miss notices described only by polygons or other place names. Check [PAGASA](https://www.pagasa.dost.gov.ph/) and [Bagac MDRRMO](https://www.facebook.com/bagac.mdrrmo) for official instructions. This is an independent project.
@@ -58,7 +58,7 @@ The workflow's Data availability summary reports stale or unavailable sources. A
 
 Optional repository variables
 
-- PAGASA_FEED_URL can point to a compatible authorized CAP XML or RSS/Atom feed instead of the default PANaHON JSON endpoint.
+- The PAGASA CAP feed URL is set directly in .github/workflows/update.yml. If the certificate issuer changes, or by its expiry date 2029-06-23, update certs/globalsign-r46-ov-tls-ca-2025.pem from the official GlobalSign listing and verify its fingerprint.
 - LOCAL_NOTICES_URL can point to an authorized public JSON array of approved local notices.
 
 Local notice entries require approved, title, sent and url. Use an ISO timestamp with a Philippine offset. Remove obsolete entries when needed.
