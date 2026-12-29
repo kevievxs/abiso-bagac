@@ -1,25 +1,21 @@
 name: Update Abiso Bagac
-
 on:
   schedule:
- - cron: '13,43 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths-ignore:
- - 'data/snapshot.js'
- - 'data/snapshot.json'
- - 'review/**'
-
+      - 'data/snapshot.js'
+      - 'data/snapshot.json'
+      - 'review/**'
 permissions:
   contents: write
   pages: write
   id-token: write
-
 concurrency:
   group: abiso-bagac-publish
   cancel-in-progress: false
-
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -27,28 +23,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
- - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           ref: main
-
- - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
-
- - name: Test
+      - name: Test
         run: node --test tests/*.test.mjs
-
- - name: Refresh public data
+      - name: Refresh public data
         env:
           NODE_USE_SYSTEM_CA: '1'
           PAGASA_FEED_URL: ${{ vars.PAGASA_FEED_URL }}
           LOCAL_NOTICES_URL: ${{ vars.LOCAL_NOTICES_URL }}
         run: node scripts/update.mjs
-
- - name: Check data availability
+      - name: Check data availability
         run: node scripts/check-data.mjs
-
- - name: Save snapshot
+      - name: Save snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -57,18 +48,16 @@ jobs:
             git commit -m "Update public dashboard snapshot"
             git push origin HEAD:main
           fi
-
- - name: Build static site
+      - name: Build static site
         run: node scripts/build.mjs
-
- - uses: actions/configure-pages@v5
- - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
- - name: Deploy
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
- - name: Notify new official notices
+      - name: Notify new official notices
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
