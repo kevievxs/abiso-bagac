@@ -243,5 +243,5 @@
   if(validWeather(snapshot.weather)) weather=snapshot.weather;
   if(snapshot.marine) marine=snapshot.marine;
   render();
-  refresh(true,false);setInterval(()=>refresh(true,false),3*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh(true,false);});
+  refresh(true,false);setInterval(()=>refresh(true,false),3*60*1000);if(document.addEventListener)document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh(true,false);});
 })();
