@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T02:55:22.215Z",
+  "updatedAt": "2026-12-30T03:56:52.539Z",
   "weather": {
-    "fetchedAt": "2026-12-30T02:55:22.215Z",
+    "fetchedAt": "2026-12-30T03:56:52.539Z",
     "current": {
-      "time": "2026-12-30T10:45",
+      "time": "2026-12-30T11:45",
       "interval": 900,
-      "temperature_2m": 31.2,
-      "apparent_temperature": 36.4,
-      "weather_code": 3,
-      "wind_speed_10m": 9.8
+      "temperature_2m": 31.9,
+      "apparent_temperature": 37.4,
+      "weather_code": 51,
+      "wind_speed_10m": 8.3
     },
     "hourly": {
       "time": [
@@ -167,6 +167,11 @@
         0,
         0,
         0,
+        1,
+        2,
+        2,
+        2,
+        1,
         0,
         0,
         0,
@@ -188,6 +193,15 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
         0,
         0,
         0,
@@ -196,43 +210,29 @@
         2,
         4,
         7,
-        8,
-        7,
-        6,
-        4,
-        3,
-        3,
-        2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        2,
+        11,
+        12,
+        10,
         5,
-        8,
-        10,
-        9,
-        6,
-        4,
-        3,
         2,
-        2,
-        2,
-        2,
+        1,
+        0,
+        0,
+        0,
+        1,
         4,
         10,
-        19,
-        24,
-        23,
-        19,
-        16,
         17,
-        19,
+        22,
+        24,
+        25,
+        25,
+        25,
+        25,
+        24,
         20,
-        18,
-        16,
-        14
+        14,
+        10
       ],
       "weather_code": [
         0,
@@ -327,18 +327,18 @@
       ],
       "precipitation_probability_max": [
         23,
-        8,
-        24
+        4,
+        25
       ]
     }
   },
   "marine": {
-    "fetchedAt": "2026-12-30T02:55:22.215Z",
+    "fetchedAt": "2026-12-30T03:56:52.539Z",
     "current": {
-      "time": "2026-12-30T10:45",
+      "time": "2026-12-30T11:45",
       "interval": 900,
       "wave_height": 0.26,
-      "wave_period": 4.9
+      "wave_period": 4.95
     },
     "latitude": 14.583336,
     "longitude": 120.33334
@@ -346,7 +346,7 @@
   "alerts": [],
   "feed": {
     "state": "ok",
-    "checkedAt": "2026-12-30T02:55:22.215Z"
+    "checkedAt": "2026-12-30T03:56:52.539Z"
   },
   "localNotices": [],
   "newAlertIds": [],
