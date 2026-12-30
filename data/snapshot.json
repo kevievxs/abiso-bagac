@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T21:19:24.185Z",
+  "updatedAt": "2026-12-30T22:19:17.408Z",
   "weather": {
     "fetchedAt": "2026-12-30T21:19:24.185Z",
     "current": {
@@ -333,12 +333,12 @@
     }
   },
   "marine": {
-    "fetchedAt": "2026-12-30T21:19:24.185Z",
+    "fetchedAt": "2026-12-30T22:19:17.408Z",
     "current": {
-      "time": "2026-12-31T05:15",
+      "time": "2026-12-31T06:15",
       "interval": 900,
       "wave_height": 0.32,
-      "wave_period": 5.3
+      "wave_period": 5.25
     },
     "latitude": 14.583336,
     "longitude": 120.33334
@@ -346,10 +346,10 @@
   "alerts": [],
   "feed": {
     "state": "ok",
-    "checkedAt": "2026-12-30T21:19:24.185Z"
+    "checkedAt": "2026-12-30T22:19:17.408Z"
   },
   "localNotices": [],
   "newAlertIds": [],
-  "weatherState": "ok",
+  "weatherState": "unavailable",
   "marineState": "ok"
 }
