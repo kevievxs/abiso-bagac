@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T13:40:27.175Z",
+  "updatedAt": "2026-12-31T14:30:43.826Z",
   "weather": {
-    "fetchedAt": "2026-12-31T13:40:27.175Z",
+    "fetchedAt": "2026-12-31T14:30:43.826Z",
     "current": {
-      "time": "2026-12-31T21:30",
+      "time": "2026-12-31T22:30",
       "interval": 900,
-      "temperature_2m": 25.7,
-      "apparent_temperature": 31.6,
-      "weather_code": 1,
-      "wind_speed_10m": 2.4
+      "temperature_2m": 25.5,
+      "apparent_temperature": 31.2,
+      "weather_code": 2,
+      "wind_speed_10m": 1.8
     },
     "hourly": {
       "time": [
@@ -333,12 +333,12 @@
     }
   },
   "marine": {
-    "fetchedAt": "2026-12-31T13:40:27.175Z",
+    "fetchedAt": "2026-12-31T14:30:43.826Z",
     "current": {
-      "time": "2026-12-31T21:30",
+      "time": "2026-12-31T22:30",
       "interval": 900,
-      "wave_height": 0.26,
-      "wave_period": 3.95
+      "wave_height": 0.28,
+      "wave_period": 4
     },
     "latitude": 14.583336,
     "longitude": 120.33334
@@ -346,7 +346,7 @@
   "alerts": [],
   "feed": {
     "state": "ok",
-    "checkedAt": "2026-12-31T13:40:27.175Z"
+    "checkedAt": "2026-12-31T14:30:43.826Z"
   },
   "localNotices": [],
   "newAlertIds": [],
